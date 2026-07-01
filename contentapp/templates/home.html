@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dynamic Django Website</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+ 
+.container {
+    width: 80%;
+    margin: 60px auto;
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+ 
+h1 {
+    color: #062a63;
+    font-size: 40px;
+}
+ 
+p {
+    font-size: 20px;
+    color: #333;
+    line-height: 1.6;
+}
+ 
+img {
+    width: 400px;
+    max-width: 100%;
+    margin-top: 25px;
+    border-radius: 12px;
+}
+ 
+</style>
+</head>
+<body>
+ 
+    <div class="container">
+        {% if content %}
+<h1>{{ content.title }}</h1>
+<p>{{ content.description }}</p>
+ 
+            {% if content.image %}
+<img src="{{ content.image.url }}" alt="Uploaded Image">
+            {% endif %}
+        {% else %}
+<h2>No content added yet</h2>
+<p>Please add content from Django Admin Panel.</p>
+        {% endif %}
+</div>
+ 
+</body>
+</html>
